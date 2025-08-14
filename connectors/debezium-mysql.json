@@ -1,0 +1,26 @@
+{
+  "name": "cdc-mysql-transactions",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "database.hostname": "mysql",
+    "database.port": "3306",
+    "database.user": "root",
+    "database.password": "root",
+    "database.server.id": "184054",
+    "topic.prefix": "dbserver1",
+    "database.include.list": "games",
+    "table.include.list": "games.transactions",
+    "include.schema.changes": "false",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "false",
+    "heartbeat.interval.ms": "15000",
+    "decimal.handling.mode": "string",
+    "provide.transaction.metadata": "true",
+    "event.processing.failure.handling.mode": "warn",
+
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "true",
+    "transforms.unwrap.delete.handling.mode": "rewrite"
+  }
+}
